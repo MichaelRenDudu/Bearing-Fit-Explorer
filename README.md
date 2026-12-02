@@ -28,9 +28,6 @@ python -m streamlit run technical_prototypes/hello_world.py --server.port 8502
 python -m streamlit run technical_prototypes/hello_styles.py --server.port 8503
 ```
 
-## Public deployment
-
-Create a new **public** GitHub repository. Push the contents of this directory (not the parent directory, and not `.venv`). On https://share.streamlit.io/ sign in with GitHub, create an app from your repo, select branch `main` and entrypoint `app.py`, choose Python 3.11 in Advanced settings if available, then deploy. Share the actual generated `streamlit.app` URL with the TA; check the link in a private browser. No API key is required. GitHub is code hosting, not the Python app server.
 
 ## Workflow
 
