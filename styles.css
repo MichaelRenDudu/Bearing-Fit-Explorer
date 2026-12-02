@@ -1,0 +1,35 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+:root{--ink:#14212b;--muted:#4b5b68;--blue:#1f5fa8;--line:#d9dfe4;--paper:#fff;--bg:#f3f5f7}
+.stApp{background:radial-gradient(ellipse at 80% 0%,#e5edf6 0,transparent 46%),#f3f5f7;color:var(--ink)}
+.stApp,[data-testid="stSidebar"]{font-family:'IBM Plex Sans',sans-serif}
+.block-container{padding-top:2.4rem;padding-bottom:2.5rem;max-width:1500px}
+h1,h2,h3,h4{font-family:'IBM Plex Sans',sans-serif;font-weight:600;color:var(--ink);letter-spacing:-.025em}
+code,[data-testid="stMetricValue"]{font-family:'IBM Plex Mono',monospace}
+[data-testid="stHeader"]{background:rgba(243,245,247,.8);backdrop-filter:blur(10px)}
+[data-testid="stSidebar"]{background:#fff;border-right:1px solid var(--line)}
+[data-testid="stSidebar"] h2{font-size:1.2rem}
+[data-testid="stVerticalBlockBorderWrapper"],[data-testid="stVerticalBlock"][style*="border"]{background:white;border-radius:16px;border-color:#d9dfe4;box-shadow:0 3px 12px rgba(20,33,43,.045)}
+[data-testid="stMetric"]{background:#f8fafc;border:1px solid #d9e2ec;padding:12px 14px;border-radius:12px;min-width:0}
+[data-testid="stMetricValue"]{font-size:clamp(1rem,1.7vw,1.45rem);letter-spacing:-.045em;font-weight:600;color:#14212b}
+[data-testid="stMetricLabel"]{color:#4b5b68;font-size:.78rem}
+.stButton button,.stDownloadButton button{border-radius:9px;min-height:2.5rem;font-weight:600;transition:background .15s,border-color .15s,box-shadow .15s}
+.stButton button:hover,.stDownloadButton button:hover{box-shadow:0 2px 8px #1f5fa81c}
+[data-testid="stRadio"] [role="radiogroup"]{gap:.35rem;flex-wrap:wrap}
+[data-testid="stRadio"] [role="radiogroup"] label{border:1px solid #d9dfe4;border-radius:10px;background:white;padding:.35rem .75rem;margin:0;min-height:2.35rem}
+[data-testid="stRadio"] [role="radiogroup"] label:has(input:checked){background:#e6eef8;border-color:#1f5fa8}
+[data-testid="stRadio"] [role="radiogroup"] label:has(input:focus-visible){outline:2px solid #1f5fa8;outline-offset:2px}
+[data-testid="stExpander"] details{border-color:#d9dfe4;border-radius:10px;background:#fff}
+[data-testid="stNumberInput"] input{font-family:'IBM Plex Mono',monospace;font-weight:500}
+[data-testid="stAlert"]{border-radius:10px}
+.eyebrow{letter-spacing:.12em;font-size:11px;line-height:1.4;color:#4b5b68;font-weight:600;text-transform:uppercase}
+.brand-banner{position:relative;overflow:hidden;isolation:isolate;display:flex;gap:22px;align-items:center;padding:24px 30px;border-radius:19px;color:#fff;background:linear-gradient(115deg,#14212b 0%,#203e5a 62%,#1f5fa8 100%);box-shadow:0 10px 26px #14212b16;margin-bottom:4px}
+.brand-banner:after{content:'';position:absolute;z-index:-1;inset:0;background:repeating-linear-gradient(90deg,transparent,transparent 39px,#ffffff0d 40px),repeating-linear-gradient(0deg,transparent,transparent 39px,#ffffff0d 40px);mask-image:linear-gradient(90deg,transparent 30%,black)}
+.brand-banner h1{color:white;font-size:clamp(1.6rem,3.1vw,2.55rem);margin:0;padding:0;line-height:1.15;letter-spacing:-.045em;font-weight:600}
+.brand-banner p{color:#dce8f4;margin:8px 0 0;font-size:.92rem;max-width:660px}
+.brand-banner .eyebrow{color:#a9cbe9;margin-bottom:8px}
+.brand-mark{width:65px;height:65px;flex:0 0 65px;border:1px solid #ffffff40;border-radius:17px;display:grid;place-items:center;background:#ffffff0c}
+.brand-mark svg{width:46px;height:46px}
+.section-heading{padding:2px 0 3px}.section-heading h2{font-size:1.4rem;margin:.15rem 0 .2rem;padding:0}.section-heading p{font-size:.87rem;color:#4b5b68;margin:0}
+.part-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 6px}.part-id{font:600 1.2rem 'IBM Plex Mono',monospace;color:#14212b}.part-status{font:600 .72rem 'IBM Plex Sans',sans-serif;border-radius:20px;padding:3px 9px;white-space:nowrap}.part-status.ok{background:#e6f3ef;color:#0b7a6b}.part-status.bad{background:#fff1df;color:#9a4a0a}.part-dim{color:#4b5b68;font:500 .82rem 'IBM Plex Mono',monospace}.part-rating{color:#4b5b68;font-size:.86rem;margin:5px 0}.part-rating strong{color:#14212b}
+.summary-strip{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 6px}.summary-item{flex:1;min-width:105px;padding:10px 14px;background:#fff;border:1px solid #d9dfe4;border-radius:11px}.summary-item b{display:block;font:600 1.15rem 'IBM Plex Mono',monospace;color:#14212b}.summary-item span{font-size:.75rem;color:#4b5b68}.summary-item.fit b{color:#0b7a6b}
+@media(max-width:700px){.brand-banner{padding:18px;gap:12px}.brand-mark{width:48px;height:48px;flex-basis:48px}.brand-mark svg{width:36px;height:36px}.block-container{padding-top:1.5rem}}

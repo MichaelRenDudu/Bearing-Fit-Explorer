@@ -1,0 +1,173 @@
+{
+  "materials": [
+    {
+      "name": "Carbon steel",
+      "density": 7.85,
+      "color": "#8A949E"
+    },
+    {
+      "name": "Stainless steel 304",
+      "density": 7.93,
+      "color": "#AEB8C0"
+    },
+    {
+      "name": "Aluminum 6061",
+      "density": 2.7,
+      "color": "#C4CBD2"
+    },
+    {
+      "name": "Aluminum 7075",
+      "density": 2.8,
+      "color": "#B7BFC7"
+    },
+    {
+      "name": "Titanium Ti-6Al-4V",
+      "density": 4.43,
+      "color": "#8E97A6"
+    },
+    {
+      "name": "Brass",
+      "density": 8.5,
+      "color": "#C9A44C"
+    },
+    {
+      "name": "Acetal (Delrin)",
+      "density": 1.41,
+      "color": "#E8E6DF"
+    },
+    {
+      "name": "Nylon 6/6",
+      "density": 1.14,
+      "color": "#F0EBDD"
+    },
+    {
+      "name": "PLA, 3D printed, solid",
+      "density": 1.24,
+      "color": "#C7D3E3"
+    }
+  ],
+  "bearings": [
+    {
+      "id": "6001",
+      "type": "Deep groove ball",
+      "d": 12,
+      "D": 28,
+      "B": 8,
+      "Cr": 5.6,
+      "source": "NSK catalog",
+      "link": "https://www.oss.nsk.com/6001-dgbb-sr.html"
+    },
+    {
+      "id": "7001AW",
+      "type": "Angular contact ball",
+      "d": 12,
+      "D": 28,
+      "B": 8,
+      "Cr": 6.35,
+      "source": "NSK catalog",
+      "link": "https://www.oss.nsk.com/products/bearings/ball-bearings/angular-contact-ball-bearings/single-row-angular-contact-ball-bearings.html"
+    },
+    {
+      "id": "6201",
+      "type": "Deep groove ball",
+      "d": 12,
+      "D": 32,
+      "B": 10,
+      "Cr": 7.5,
+      "mass": 37,
+      "source": "NSK catalog",
+      "link": "https://www.oss.nsk.com/6201-dgbb-sr.html"
+    },
+    {
+      "id": "7201AW",
+      "type": "Angular contact ball",
+      "d": 12,
+      "D": 32,
+      "B": 10,
+      "Cr": 8.8,
+      "source": "NSK catalog",
+      "link": "https://www.oss.nsk.com/products/bearings/ball-bearings/angular-contact-ball-bearings/single-row-angular-contact-ball-bearings.html"
+    },
+    {
+      "id": "6301",
+      "type": "Deep groove ball",
+      "d": 12,
+      "D": 37,
+      "B": 12,
+      "Cr": 10.7,
+      "source": "NSK catalog",
+      "link": "https://www.oss.nsk.com/6301-dgbb-sr.html"
+    },
+    {
+      "id": "7301AW",
+      "type": "Angular contact ball",
+      "d": 12,
+      "D": 37,
+      "B": 12,
+      "Cr": 10.4,
+      "source": "NSK catalog",
+      "link": "https://www.oss.nsk.com/products/bearings/ball-bearings/angular-contact-ball-bearings/single-row-angular-contact-ball-bearings.html"
+    },
+    {
+      "id": "6800",
+      "type": "Deep groove ball",
+      "d": 10,
+      "D": 19,
+      "B": 5,
+      "Cr": 1.89,
+      "source": "NSK catalog",
+      "link": "https://www.oss.nsk.com/products/bearings/ball-bearings/deep-groove-ball-bearings/single-row-deep-groove-ball-bearings.html"
+    },
+    {
+      "id": "6900",
+      "type": "Deep groove ball",
+      "d": 10,
+      "D": 22,
+      "B": 6,
+      "Cr": 2.97,
+      "mass": 9,
+      "source": "NSK catalog",
+      "link": "https://www.oss.nsk.com/6900-dgbb-sr.html"
+    },
+    {
+      "id": "6000",
+      "type": "Deep groove ball",
+      "d": 10,
+      "D": 26,
+      "B": 8,
+      "Cr": 5.05,
+      "source": "NSK catalog",
+      "link": "https://www.oss.nsk.com/products/bearings/ball-bearings/deep-groove-ball-bearings/single-row-deep-groove-ball-bearings.html"
+    },
+    {
+      "id": "7000AW",
+      "type": "Angular contact ball",
+      "d": 10,
+      "D": 26,
+      "B": 8,
+      "Cr": 5.9,
+      "source": "NSK catalog",
+      "link": "https://www.oss.nsk.com/products/bearings/ball-bearings/angular-contact-ball-bearings/single-row-angular-contact-ball-bearings.html"
+    },
+    {
+      "id": "6200",
+      "type": "Deep groove ball",
+      "d": 10,
+      "D": 30,
+      "B": 9,
+      "Cr": 5.6,
+      "source": "NSK catalog",
+      "link": "https://www.oss.nsk.com/products/bearings/ball-bearings/deep-groove-ball-bearings/single-row-deep-groove-ball-bearings.html"
+    },
+    {
+      "id": "7300BW",
+      "type": "Angular contact ball",
+      "d": 10,
+      "D": 35,
+      "B": 11,
+      "Cr": 9.6,
+      "source": "NSK catalog",
+      "link": "https://www.oss.nsk.com/products/bearings/ball-bearings/angular-contact-ball-bearings/single-row-angular-contact-ball-bearings.html"
+    }
+  ]
+}

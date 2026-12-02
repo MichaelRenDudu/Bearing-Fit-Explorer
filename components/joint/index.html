@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><style>
+body{margin:0;font:13px 'IBM Plex Sans',Arial,sans-serif;color:#14212b} svg{width:100%;height:auto;display:block;touch-action:none;background:#f8fafc;border:1px solid #d9dfe4;border-radius:12px;box-sizing:border-box} .handle{cursor:ew-resize;fill:white;stroke:#1f5fa8;stroke-width:2;outline:none;filter:drop-shadow(0 1px 2px #1f5fa840)} .handle[data-kind=bore]{cursor:ns-resize} .handle:focus{stroke:#111;stroke-width:4} .dim{font:12px monospace;fill:#14212b} .label{font:12px Arial;fill:#4b5b68} #note{min-height:20px;padding:5px 2px;color:#1f5fa8} </style></head><body>
+<svg id="drawing" viewBox="0 0 720 360" role="group" aria-label="Interactive joint cross section"></svg><div id="note" aria-live="polite">Drag a blue handle, or focus it and use arrow keys.</div>
+<script>
+// AI attribution: ChatGPT-generated Python component bridge and SVG implementation based on the team's Figma prototype.
+const svg=document.getElementById('drawing'),note=document.getElementById('note');let state=null,drag=null,seq=0;
+function send(type,extra={}){window.parent.postMessage({isStreamlitMessage:true,type,...extra},'*')}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const fmt=n=>Number(n.toFixed(2)).toString();
+function point(e){let p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+function draw(){if(!state)return;let {d,length,bore,width,bearing,show_dims,shaft_color,housing_color}=state;let cx=360,cy=178,sy=5.4,sx=530/Math.max(length,80),L=length*sx/2,W=width*sx/2,R=bore*sy/2,r=d*sy/2,H=25*sy;
+let rect=(x,y,w,h,c,stroke='#526472',dash='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" stroke="${stroke}" ${dash?'stroke-dasharray="5 3"':''}/>`;
+let line=(x,y,X,Y,color='#1f5fa8',dash='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${color}" ${dash?'stroke-dasharray="5 4"':''}/>`;
+let text=(x,y,t,cls='dim')=>`<text class="${cls}" x="${x}" y="${y}" text-anchor="middle">${t}</text>`;
+let handle=(x,y,kind,label)=>`<circle class="handle" cx="${x}" cy="${y}" r="7" data-kind="${kind}" tabindex="0" role="slider" aria-label="${label}" aria-valuemin="${kind==='bore'?d+4:kind==='width'?4:20}" aria-valuemax="${kind==='bore'?44:kind==='width'?20:200}" aria-valuenow="${state[kind]}"/>`;
+let content=`<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#e6ebf1"/></pattern><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line y2="7" stroke="#637587" stroke-opacity=".45"/></pattern></defs><rect width="720" height="360" fill="url(#grid)"/>`;
+content+=rect(cx-L,cy-r,2*L,2*r,shaft_color)+rect(cx-L,cy-r,2*L,2*r,'url(#hatch)');
+for(let y of [cy-H,cy+R]){content+=rect(cx-W,y,2*W,H-R,housing_color)+rect(cx-W,y,2*W,H-R,'url(#hatch)')}
+if(bearing){let B=bearing.B*sx/2,D=bearing.D*sy/2,ok=bearing.D<=bore&&bearing.B<=width,c=ok?'#dceaf8':'#f9ddb3',s=ok?'#1f5fa8':'#b45309'; for(let y of [cy-D,cy+r])content+=rect(cx-B,y,2*B,D-r,c,s,true);for(let yy of [cy-(D+r)/2,cy+(D+r)/2])content+=`<circle cx="${cx}" cy="${yy}" r="${Math.max(2,Math.min(B*.55,(D-r)*.30))}" fill="#fff" stroke="${s}"/>`;}
+content+=line(20,cy,700,cy,'#8795a1',true);
+if(show_dims){content+=line(cx-L,335,cx+L,335)+text(cx,352,`Shaft length ${fmt(length)} mm`)+line(cx-W,24,cx+W,24)+text(cx,17,`Width ${fmt(width)} mm`)+line(cx+W+22,cy-R,cx+W+22,cy+R)+text(cx+W+70,cy-10,`Ø${fmt(bore)} bore`)+text(90,cy-r-10,`Shaft Ø${d}`)+text(590,32,'Housing OD 50 mm','label')}
+content+=handle(cx,cy-R,'bore','Housing bore')+handle(cx+W,cy-H+14,'width','Housing width')+handle(cx+L,cy+r,'length','Shaft length'); svg.innerHTML=content;}
+function change(kind,value){state[kind]=kind==='bore'?clamp(Math.round(value*2)/2,state.d+4,44):kind==='width'?clamp(Math.round(value*2)/2,4,20):clamp(Math.round(value),20,200)}
+function emit(){send('streamlit:setComponentValue',{value:{d:state.d,bore:state.bore,width:state.width,length:state.length,event:`${Date.now()}-${++seq}`},dataType:'json'})}
+svg.addEventListener('pointerdown',e=>{let kind=e.target.dataset.kind;if(!kind||!state)return; e.preventDefault();let p=point(e);drag={kind,start:state[kind],x:p.x,y:p.y,sx:530/Math.max(state.length,80),id:e.pointerId};svg.setPointerCapture(e.pointerId)});
+svg.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;let p=point(e),k=drag.kind;change(k,drag.start+(k==='bore'?(drag.y-p.y)*2/5.4:(p.x-drag.x)*2/drag.sx));draw();note.textContent=`${k}: ${fmt(state[k])} mm (release to update bearing results)`});
+function end(e){if(!drag||e.pointerId!==drag.id)return;drag=null;emit();note.textContent='Dimensions updated.'}svg.addEventListener('pointerup',end);svg.addEventListener('pointercancel',end);
+svg.addEventListener('keydown',e=>{let k=e.target.dataset.kind;if(!k||!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();change(k,state[k]+(['ArrowUp','ArrowRight'].includes(e.key)?1:-1)*(k==='length'?1:.5));draw();svg.querySelector(`[data-kind="${k}"]`).focus();emit()});
+function resize(){send('streamlit:setFrameHeight',{height:Math.ceil(document.body.getBoundingClientRect().height)+4})}
+window.addEventListener('message',e=>{if(e.data.type!=='streamlit:render')return;if(!drag){state={...e.data.args};draw()}resize()});window.addEventListener('resize',resize);send('streamlit:componentReady',{apiVersion:1});resize();
+</script></body></html>
