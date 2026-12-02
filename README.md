@@ -1,6 +1,8 @@
-# Bearing Fit Explorer · Polished edition
+# Bearing Fit Explorer
 
 A desktop-browser educational tool for exploring geometric bearing fit and housing space tradeoffs. Python/Streamlit, Plotly and a small HTML/SVG/JavaScript component for direct manipulation. Adapted from the team's original Figma Make prototype.
+
+https://bearing-fit-explorer.streamlit.app/
 
 ## Run locally
 
